@@ -1,10 +1,10 @@
 import "server-only";
 
-import { InMemoryProjectRepository } from "./repositories/in-memory-project.repository";
+import { LocalProjectRepository } from "./repositories/local-project.repository";
 import { createProject, getProjects } from "./services/project.service";
 import type { CreateProjectInput } from "./types/create-project.types";
 
-const repository = new InMemoryProjectRepository();
+const repository = new LocalProjectRepository();
 
 export async function getProjectList() {
   return getProjects(repository);
