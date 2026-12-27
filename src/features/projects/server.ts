@@ -2,7 +2,7 @@ import "server-only";
 
 import { InMemoryProjectRepository } from "./repositories/in-memory-project.repository";
 import { createProject, getProjects } from "./services/project.service";
-import { CreateProjectInput } from "./types/create-project.types";
+import type { CreateProjectInput } from "./types/create-project.types";
 
 const repository = new InMemoryProjectRepository();
 
@@ -15,5 +15,5 @@ export async function createNewProject(input: CreateProjectInput) {
 }
 
 export async function getProjectById(id: string) {
-  return projectRepository.getById(id);
+  return repository.getById(id);
 }

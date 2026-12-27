@@ -1,7 +1,7 @@
 import "server-only";
 
+import { getProjectById } from "../projects/server";
 import { InMemoryTaskRepository } from "./repositories/in-memory-task.repository";
-import { InMemoryProjectRepository } from "../projects/repositories/in-memory-project.repository";
 import {
   createTask,
   getTasksByProject,
@@ -10,12 +10,10 @@ import {
 } from "./services/task.service";
 
 const taskRepository = new InMemoryTaskRepository();
-const projectRepository = new InMemoryProjectRepository();
 
 const projectLookup: ProjectLookup = {
   async exists(projectId) {
-    const project = await projectRepository.getById(projectId);
-    return project !== null;
+    return (await getProjectById(projectId)) !== null;
   },
 };
 
