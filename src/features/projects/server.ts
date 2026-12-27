@@ -13,3 +13,7 @@ export async function getProjectList() {
 export async function createNewProject(input: CreateProjectInput) {
   return createProject(repository, input);
 }
+
+export async function getProjectById(id: string) {
+  return projectRepository.getById(id);
+}
