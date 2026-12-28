@@ -1,6 +1,6 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-
 import { TaskBoard } from "@/features/tasks";
 import { getProjectById } from "@/features/projects/server";
 
@@ -10,29 +10,24 @@ interface ProjectPageProps {
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { projectId } = await params;
-
   const project = await getProjectById(projectId);
-
-  if (!project) {
-    notFound();
-  }
+  if (!project) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl space-y-8 p-6">
-      <Link href="/projects" className="text-sm text-slate-600 hover:underline">
-        ← All projects
-      </Link>
-
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold">{project.name}</h1>
-
-        <p className="text-slate-500">{project.description}</p>
+    <main className="page-shell">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">Home</Link><span>/</span><Link href="/projects">Projects</Link><span>/</span><span>{project.name}</span>
+      </nav>
+      <header className="project-heading">
+        <span className="eyebrow">PROJECT WORKSPACE</span>
+        <h1>{project.name}</h1>
+        <p>{project.description || "Manage tasks and track progress in one place."}</p>
       </header>
-
-      <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Tasks</h2>
-
-        <TaskBoard projectId={project.id} />
+      <section className="panel task-panel">
+        <div className="panel-heading"><h2>Tasks</h2><p>Create, filter, and update your project tasks.</p></div>
+        <Suspense fallback={<p role="status" className="empty-state">Loading task board...</p>}>
+          <TaskBoard projectId={project.id} />
+        </Suspense>
       </section>
     </main>
   );
