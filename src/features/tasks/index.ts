@@ -1,3 +1,4 @@
+export { TaskBoard } from "./components/TaskBoard";
 export { TaskList } from "./components/TaskList";
 export { CreateTaskForm } from "./components/CreateTaskForm";
 
