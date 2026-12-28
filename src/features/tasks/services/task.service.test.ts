@@ -7,6 +7,7 @@ describe("createTask", () => {
     getByProjectId: vi.fn().mockResolvedValue([]),
     getById: vi.fn().mockResolvedValue(null),
     create: vi.fn(async (task) => task),
+    updateStatus: vi.fn().mockResolvedValue(null),
   });
 
   it("rejects an empty task title", async () => {
