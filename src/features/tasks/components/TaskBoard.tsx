@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCreateTask, useProjectTasks, useUpdateTaskStatus } from "../hooks/use-project-tasks";
 import { useTaskPreferences } from "../stores/task-preferences.store";
 import type { TaskStatus } from "../types/task.types";
+import { toTaskViewModel } from "../models/task.viewmodel";
 
 type Filter = "all" | TaskStatus;
 const statuses: TaskStatus[] = ["todo", "in_progress", "done"];
@@ -63,7 +64,7 @@ export function TaskBoard({ projectId }: { projectId: string }) {
   const filteredTasks = useMemo(() => tasks.filter((task) =>
     (status === "all" || task.status === status) &&
     task.title.toLowerCase().includes(search.trim().toLowerCase())
-  ), [tasks, status, search]);
+  ).map(toTaskViewModel), [tasks, status, search]);
 
   async function handleCreate(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,7 +124,7 @@ export function TaskBoard({ projectId }: { projectId: string }) {
             <li key={task.id} className={`task-item ${hydrated && compactView ? "compact" : ""}`}>
               <div className="min-w-0">
                 <p className="task-title">{task.title}</p>
-                <p className="task-meta">{labels[task.status]}</p>
+                <p className="task-meta">{task.statusLabel}</p>
               </div>
               <select className="task-status" aria-label={`Status for ${task.title}`} value={task.status} disabled={updateMutation.isPending}
                 onChange={(event) => {
