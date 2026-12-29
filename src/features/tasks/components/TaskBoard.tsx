@@ -6,6 +6,7 @@ import { useCreateTask, useProjectTasks, useUpdateTaskStatus } from "../hooks/us
 import { useTaskPreferences } from "../stores/task-preferences.store";
 import type { TaskStatus } from "../types/task.types";
 import { toTaskViewModel } from "../models/task.viewmodel";
+import { taskMutationErrorMessage } from "../models/task-mutation";
 
 type Filter = "all" | TaskStatus;
 const statuses: TaskStatus[] = ["todo", "in_progress", "done"];
@@ -71,7 +72,7 @@ export function TaskBoard({ projectId }: { projectId: string }) {
     setError("");
     if (!title.trim()) { setError("Task title is required"); return; }
     try { await createMutation.mutateAsync(title.trim()); setTitle(""); }
-    catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to create task"); }
+    catch (cause) { setError(taskMutationErrorMessage(cause, "create")); }
   }
 
   return (
@@ -130,7 +131,7 @@ export function TaskBoard({ projectId }: { projectId: string }) {
                 onChange={(event) => {
                   setError("");
                   updateMutation.mutate({ taskId: task.id, status: event.target.value as TaskStatus }, {
-                    onError: (cause) => setError(cause.message),
+                    onError: (cause) => setError(taskMutationErrorMessage(cause, "update")),
                   });
                 }}>
                 {statuses.map((value) => <option key={value} value={value}>{labels[value]}</option>)}
