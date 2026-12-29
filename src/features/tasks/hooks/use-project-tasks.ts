@@ -7,7 +7,7 @@ import { patchTaskStatus, restoreTaskStatus } from "../models/task-mutation";
 import type { Task, TaskStatus } from "../types/task.types";
 
 export const taskKeys = { byProject: (projectId: string) => ["tasks", projectId] as const };
-const updateMutationKey = ["task-status-update"] as const;
+const updateMutationKey = (projectId: string) => ["task-status-update", projectId] as const;
 
 export function shouldRetryTaskRead(failureCount: number, error: Error): boolean {
   if (failureCount >= 2) return false;
@@ -45,7 +45,7 @@ export function useUpdateTaskStatus(projectId: string) {
   const queryClient = useQueryClient();
   const queryKey = taskKeys.byProject(projectId);
   return useMutation({
-    mutationKey: updateMutationKey,
+    mutationKey: updateMutationKey(projectId),
     mutationFn: ({ taskId, status }: UpdateInput) => updateTaskRequest(projectId, taskId, status),
     retry: false,
     onMutate: async ({ taskId, status }) => {
@@ -68,7 +68,7 @@ export function useUpdateTaskStatus(projectId: string) {
     },
     onSettled: async () => {
       // Do not refetch over another still-pending optimistic status mutation.
-      if (queryClient.isMutating({ mutationKey: updateMutationKey }) === 1) {
+      if (queryClient.isMutating({ mutationKey: updateMutationKey(projectId) }) === 1) {
         await queryClient.invalidateQueries({ queryKey });
       }
     },
