@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { EmptyState } from "@/components/ui/EmptyState";
 import type { Project } from "../types/project.types";
 
 interface ProjectListProps { projects: Project[] }
 
 export function ProjectList({ projects }: ProjectListProps) {
   if (projects.length === 0) {
-    return <div className="empty-state"><strong>No projects yet</strong><p>Create your first project using the form.</p></div>;
+    return <EmptyState title="No projects yet" description="Create your first project using the form." />;
   }
   return (
     <ul className="project-list">
