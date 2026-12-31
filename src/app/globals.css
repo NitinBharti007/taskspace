@@ -84,3 +84,9 @@ a { text-decoration: none; }
 .progress-fill { height: 100%; border-radius: inherit; background: #315edc; transition: width .2s; }
 @media(max-width:760px) { .page-shell { width: min(100% - 28px,1120px); padding: 28px 0 64px; } .workspace-grid,.feature-grid { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; } .hero-panel { border-radius: 18px; } .task-item { align-items: flex-start; flex-direction: column; } .task-status { width: 100%; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Pillar 6: shared field feedback and keyboard affordances. */
+.field-input[aria-invalid="true"] { border-color: #b91c1c; }
+.field-input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.field-input::placeholder { color: #64748b; }
+.task-filter, .task-status { min-height: 44px; }
